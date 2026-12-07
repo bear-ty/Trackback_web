@@ -1,39 +1,47 @@
 {
   "dataset": "MotionPRO",
-  "id": "reserve_0911_fjh_2024-09-11-15-11-38",
+  "id": "reserve_0924_dw_2024-09-24-10-05-03",
   "refinement_sha256": "be913738931be63e83cac9708f8f2252317670f52116c23b0fd072ceccd91986",
   "seed": 42,
   "checkpoint_step": 20340,
-  "steps": 325,
+  "steps": 275,
   "fps": 50,
-  "matched_step": 120,
-  "rgb_first_frame": 6779,
-  "rgb_last_frame": 6973,
+  "matched_step": 190,
+  "rgb_first_frame": 8433,
+  "rgb_last_frame": 8597,
   "hum_xy_mm": {
-    "raw": 322.2731649875641,
-    "full": 171.49999737739563
+    "raw": 219.46975588798523,
+    "full": 127.77706980705261
   },
   "archive": {
     "raw": {
-      "steps": 601,
-      "shown_steps": 325,
-      "completed": true,
+      "steps": 1178,
+      "shown_steps": 275,
+      "completed": false,
       "termination": [
-        "clip_end"
+        "root_height"
       ],
-      "reference_sha256": "7f83cf2d6204c287e576b3949a62d7d14ec48f22551dd7afac4731eecbc93661",
-      "rollout_sha256": "50580b1de4263fd781e4978162eb197a8be27cae312aa8ed470b3ed527c2892d"
+      "reference_sha256": "adc4ecf17ddd08e2da74bc305c3142a4272b4e874cd69536d501a7e6af1a740f",
+      "rollout_sha256": "4d2c8fe2c98f4cef64194d3f9f9b5886cce6afd001d0eea71fed7fe8fb290263"
     },
     "full": {
-      "steps": 601,
-      "shown_steps": 325,
-      "completed": true,
+      "steps": 1178,
+      "shown_steps": 275,
+      "completed": false,
       "termination": [
-        "clip_end"
+        "root_height"
       ],
-      "reference_sha256": "d08e53e1a8d704cb1d9953e4a81d176507e88ce40cc8749babd7ab9ef69395ed",
-      "rollout_sha256": "dd293de21c6fe7447b15ad1cc97bcbda6f4747d89f05f9d546a274d42c3c7c0a"
+      "reference_sha256": "50638b5595e2d7cdab3d85c4b6c32b60e639e05feb15d83eca932d8edf53dce6",
+      "rollout_sha256": "c140a4af9eee5f149fdd04ccf18c851acda26a36afd9911d36f815909b817bb0"
     }
   },
-  "protocol": "external paired replay"
+  "protocol": "external paired replay",
+  "window_mean_hum_xy_mm": {
+    "raw": 176.1564178466797,
+    "full": 99.1994857788086
+  },
+  "last_second_mean_hum_xy_mm": {
+    "raw": 190.11605834960938,
+    "full": 102.38114929199219
+  }
 }

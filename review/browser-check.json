@@ -1,17 +1,17 @@
 {
   "sampled_max_skew_ms": {
     "desktop": {
-      "Sitting recovery": 0.2,
+      "Sitting recovery": 2.9,
       "Outdoor walk": 0.1,
-      "Indoor walk": 0.1,
-      "Capture mat": 0.1,
-      "Side balance": 0.2
+      "Indoor turn": 0.2,
+      "Standing turn": 0.7,
+      "Side balance": 0.1
     },
     "mobile": {
       "Sitting recovery": 2.4,
-      "Outdoor walk": 1.9,
-      "Indoor walk": 0.1,
-      "Capture mat": 0.5,
+      "Outdoor walk": 2.2,
+      "Indoor turn": 1.9,
+      "Standing turn": 0.8,
       "Side balance": 0.1
     }
   },

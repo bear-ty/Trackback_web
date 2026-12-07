@@ -6,9 +6,9 @@ const artwork = [
   ['TrackBack Execution', 'trackback_exec', 'full']
 ];
 const palettes = new Map([
-  ['EMDB', 'Fall Prevention & Steering (EMDB)'],
-  ['MotionPRO', 'Cross-Dataset (MotionPRO & RICH)'],
-  ['RICH', 'Cross-Dataset (MotionPRO & RICH)']
+  ['EMDB', 'EMDB'],
+  ['MotionPRO', 'MotionPRO & RICH'],
+  ['RICH', 'MotionPRO & RICH']
 ]);
 
 function element(tag, className, value) {
@@ -86,8 +86,10 @@ class Quartet {
       v.playsInline = true;
       v.preload = 'none';
       v.setAttribute('aria-label', label + ' — ' + c.name);
-      v.poster = 'assets/cases/' + c.slug + '/' + file + '.jpg';
-      v.dataset.file = 'assets/cases/' + c.slug + '/' + file + '.mp4';
+      const path = 'assets/cases/' + c.slug + '/' + file;
+      const version = '?clip=' + encodeURIComponent(c.id) + '&steps=' + c.steps;
+      v.poster = path + '.jpg' + version;
+      v.dataset.file = path + '.mp4' + version;
       v.addEventListener('error', () => {
         this.pause();
         $('media-status').textContent = 'Video unavailable. Reload the page to retry.';
@@ -195,7 +197,7 @@ async function json(url) {
 async function gallery() {
   const specs = await json('scripts/cases.json');
   const cases = await Promise.all(specs.map(async spec => ({
-    ...spec, ...await json('assets/cases/' + spec.slug + '/source.json')
+    ...spec, ...await json('assets/cases/' + spec.slug + '/source.json?clip=' + encodeURIComponent(spec.id) + '&steps=' + spec.steps)
   })));
   const player = new Quartet();
   function buttons(parent, labels, active, action) {
@@ -220,14 +222,27 @@ async function gallery() {
       url.hash = 'gallery';
       history.replaceState(null, '', url);
     }
-    $('recording').textContent = c.dataset + ' · ' + c.id.replace(/^emdb__/, '') + ' · ' + (c.steps / c.fps).toFixed(2) + '\u00a0s';
+    const excerpt = c.steps < c.archive.full.steps;
+    $('recording').textContent = c.dataset + ' · ' + (c.steps / c.fps).toFixed(2) +
+      (excerpt ? '\u00a0s excerpt' : '\u00a0s');
+    $('recording').title = c.id;
     $('case-title').textContent = c.name;
     $('interpretation').textContent = c.description;
-    const mm = c.hum_xy_mm;
-    $('case-metrics').replaceChildren(element('span','pill', 'Hum-XY at ' + (c.matched_step/c.fps).toFixed(2) +
-                                ' s: ' + Math.round(mm.raw) + ' → ' + Math.round(mm.full) + ' mm'));
+    const metrics = $('case-metrics');
+    metrics.replaceChildren(element('span', 'metric-key', 'Hum-XY · Raw → TrackBack'));
+    const values = c.window_mean_hum_xy_mm ? [
+      ['Clip average', c.window_mean_hum_xy_mm],
+      ['Final second', c.last_second_mean_hum_xy_mm]
+    ] : [['At ' + (c.matched_step / c.fps).toFixed(2) + ' s', c.hum_xy_mm]];
+    for (const [label, mm] of values) {
+      if (!mm) continue;
+      const line = element('div', 'metric-line');
+      line.append(element('span', '', label),
+        element('strong', '', Math.round(mm.raw) + ' → ' + Math.round(mm.full) + ' mm'));
+      metrics.append(line);
+    }
     if (c.archive.raw.steps < c.steps)
-      $('case-metrics').append(element('span','pill neutral','Raw: Early Termination / TrackBack: Full Rollout'));
+      metrics.append(element('span', 'outcome', 'Raw ended early · TrackBack completed'));
     player.bind(c);
   }
   const requested = new URLSearchParams(location.search).get('case');

@@ -1,39 +1,47 @@
 {
   "dataset": "EMDB",
-  "id": "P4_35_indoor_walk",
+  "id": "emdb__P4_35_indoor_walk__000000",
   "refinement_sha256": "be913738931be63e83cac9708f8f2252317670f52116c23b0fd072ceccd91986",
   "seed": 42,
   "checkpoint_step": 20340,
-  "steps": 300,
+  "steps": 128,
   "fps": 50,
-  "matched_step": 180,
-  "rgb_first_frame": 35,
-  "rgb_last_frame": 214,
+  "matched_step": 104,
+  "rgb_first_frame": 22,
+  "rgb_last_frame": 97,
   "hum_xy_mm": {
-    "raw": 975.6695628166199,
-    "full": 674.5612025260925
+    "raw": 181.95968866348267,
+    "full": 20.944537594914436
   },
   "archive": {
     "raw": {
-      "steps": 501,
-      "shown_steps": 300,
+      "steps": 128,
+      "shown_steps": 128,
       "completed": true,
       "termination": [
         "clip_end"
       ],
-      "reference_sha256": "5ce16b51f4c6d3f4be8a620f57b3dccf4c74b322184d5ebb586fd3d02a5169bc",
-      "rollout_sha256": "29962f2beb48b3af022ed56f7712a628565be0326b2bd8f40186855e25fe8a97"
+      "reference_sha256": "f7dcf90e518de9d1c45fbbe4c347b2b4c0b0eb15e21d37f3f6de86fcdd2763e8",
+      "rollout_sha256": "adbc1815d4faa517b9e75dee65629406af2f3ca01f14daaa4d8fcc7aa1ff303c"
     },
     "full": {
-      "steps": 501,
-      "shown_steps": 300,
+      "steps": 128,
+      "shown_steps": 128,
       "completed": true,
       "termination": [
         "clip_end"
       ],
-      "reference_sha256": "6bc53b997e93ec9ad9b35189346921625900f666f58a459ebc567bc70aacfa59",
-      "rollout_sha256": "4f1c44b6ea07752c69f4ea192c483d8ee02bc7066a20001d331235a31c2aad0a"
+      "reference_sha256": "45935fc7293b6f4060294c86d38d57ed314757ebd053c345cf85f0758d1b9519",
+      "rollout_sha256": "1cb9375986364b2a63bc99c42e30049164346aad82baa409f2dc3d4ae1de7849"
     }
   },
-  "protocol": "independent10"
+  "protocol": "external paired replay",
+  "window_mean_hum_xy_mm": {
+    "raw": 130.06103515625,
+    "full": 27.25704002380371
+  },
+  "last_second_mean_hum_xy_mm": {
+    "raw": 189.32168579101562,
+    "full": 34.309730529785156
+  }
 }

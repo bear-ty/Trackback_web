@@ -59,7 +59,7 @@ def encoder(ffmpeg, path):
 
 
 def source_record(case, data):
-    return dict(
+    record = dict(
         dataset=case["dataset"],
         id=case["id"],
         refinement_sha256=FINAL,
@@ -74,6 +74,18 @@ def source_record(case, data):
         archive=data["audit"],
         protocol=case.get("archive_protocol", "external paired replay"),
     )
+    # A frozen terminal image is a playback convenience, never a scored transition.
+    if all(len(data["states"][arm]) == case["steps"] for arm in ARMS):
+        errors = {
+            arm: 1000 * np.linalg.norm(states[:, :2] - data["human"][:, 0, :2], axis=1)
+            for arm, states in data["states"].items()
+        }
+        record["window_mean_hum_xy_mm"] = {arm: float(e.mean()) for arm, e in errors.items()}
+        if case["steps"] >= record["fps"]:
+            record["last_second_mean_hum_xy_mm"] = {
+                arm: float(e[-record["fps"]:].mean()) for arm, e in errors.items()
+            }
+    return record
 
 
 def execution_centers(case, human, states):

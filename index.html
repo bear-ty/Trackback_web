@@ -25,8 +25,8 @@
 <nav aria-label="Sections"><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a></nav></div></header>
 <main id="main">
 <div class="wrap">
-<section class="hero" aria-labelledby="title"><h1 id="title"><span class="brand"><span>Track</span>Back</span><span class="subtitle">Backpropagating Closed-Loop Execution into<br class="wide-break"> Video-to-Humanoid Estimation</span></h1>
-<div class="authors">Tianyu Xiong<span class="placeholder">[Authors to be added]</span><a href="mailto:shenqiu@nju.edu.cn" title="Corresponding author">Qiu Shen<sup>*</sup></a><span>Xun Cao</span></div>
+<section class="hero" aria-labelledby="title"><h1 id="title"><span class="brand"><span>Track</span>Back</span><span class="subtitle">Backpropagating <span class="compound">Closed-Loop</span> Execution into<br class="wide-break"> <span class="compound">Video-to-Humanoid</span> Estimation</span></h1>
+<div class="authors"><span class="author-pair"><span>Tianyu Xiong</span><span class="placeholder">[Authors to be added]</span></span><span class="author-pair"><a href="mailto:shenqiu@nju.edu.cn" title="Corresponding author">Qiu Shen<sup>*</sup></a><span>Xun Cao</span></span></div>
 <p class="affiliation">School of Electronic Science and Engineering, Nanjing University</p>
 <div class="links"><a class="btn primary" href="assets/paper/TrackBack.pdf"><svg><use href="#file"/></svg>Paper (PDF)</a><button class="btn" disabled title="arXiv identifier pending"><svg><use href="#article"/></svg>arXiv</button><button class="btn" disabled><svg><use href="#code-icon"/></svg>Code (Coming Soon)</button><a class="btn" href="#citation"><svg><use href="#cite-icon"/></svg>BibTeX</a></div>
 <p class="tldr"><strong>TL;DR</strong><span>Without altering the root trajectory by a single millimeter, subtle dynamics-aware joint edits alone steer the executed humanoid back onto the demonstrated path.</span></p>
@@ -36,12 +36,15 @@
 <div class="metrics"><div><strong>−27.5 <small>mm</small></strong><span>G-MPJPE vs. Geometry-Only</span></div><div><strong>2.17 <small>ms</small></strong><span>Single-pass refinement<br><small>&gt;19,000× faster than TTO</small></span></div><div><strong>−15.6 <small>mm</small></strong><span>Zero-shot transfer to SONIC</span></div></div></section>
 </div>
 <section id="gallery" class="gallery-section"><div class="wrap">
-<h2>Execution gallery</h2><p class="intro">Follow each motion from the input video to the reference and its execution. All four views share a clock.</p>
+<h2>Execution gallery</h2><p class="intro">Compare the input, reference and two executions in sync.</p>
+<div class="gallery-picker">
 <div class="group-tabs" id="groups" aria-label="Case collection"></div>
 <div id="cases" class="case-picker" aria-label="Select a recording"></div>
+</div>
 <article class="viewer" aria-labelledby="case-title">
 <div class="case-heading"><div><div id="recording" class="recording"></div><h3 id="case-title">Sitting without the bench</h3><p id="interpretation"></p></div><div class="case-metrics" id="case-metrics"></div></div>
 <div class="tiles" id="tiles"></div>
+<div class="legend" aria-label="Color legend"><span class="raw">Raw</span><span class="full">TrackBack</span><span class="gt">Human GT</span></div>
 <div class="controls" aria-label="Synchronized playback">
 <button id="play-btn" class="play-btn" aria-label="Play all four videos"><svg><use href="#play"/></svg><span>Play</span></button>
 <button id="reset" class="icon-btn" aria-label="Replay from start" title="Replay from start"><svg><use href="#restart"/></svg></button>
@@ -50,7 +53,6 @@
 <label class="rate"><span class="sr-only">Playback speed</span><select id="rate"><option value="1">1.0×</option><option value=".5">0.5×</option></select></label>
 <button id="loop" class="loop" aria-pressed="true" title="Toggle looping"><svg><use href="#repeat"/></svg>Loop</button>
 </div><p role="status" id="media-status"></p></article>
-<div class="legend" aria-label="Color legend"><span class="raw">Raw</span><span class="full">TrackBack</span><span class="gt">Human GT</span></div>
 <noscript>Enable JavaScript for synchronized playback. <a href="assets/cases/sitting/poster.jpg">View the sitting comparison.</a></noscript>
 </div></section>
 <div class="wrap">

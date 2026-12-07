@@ -22,16 +22,16 @@
       "trackback_exec": 287478
     },
     "indoor-walk": {
-      "input": 790239,
-      "ref_overlay": 569412,
-      "raw_exec": 626532,
-      "trackback_exec": 576246
+      "input": 329822,
+      "ref_overlay": 256283,
+      "raw_exec": 353177,
+      "trackback_exec": 290205
     },
     "motionpro": {
-      "input": 739522,
-      "ref_overlay": 521558,
-      "raw_exec": 734089,
-      "trackback_exec": 659312
+      "input": 530401,
+      "ref_overlay": 453178,
+      "raw_exec": 583670,
+      "trackback_exec": 498202
     },
     "rich": {
       "input": 506806,
