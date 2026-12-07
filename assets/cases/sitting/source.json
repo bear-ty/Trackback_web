@@ -1,0 +1,38 @@
+{
+  "dataset": "EMDB",
+  "id": "emdb__P9_76_outdoor_sitting__001200",
+  "refinement_sha256": "be913738931be63e83cac9708f8f2252317670f52116c23b0fd072ceccd91986",
+  "seed": 42,
+  "checkpoint_step": 20340,
+  "steps": 128,
+  "fps": 50,
+  "matched_step": 37,
+  "rgb_first_frame": 1222,
+  "rgb_last_frame": 1297,
+  "hum_xy_mm": {
+    "raw": 490.79105257987976,
+    "full": 176.3841211795807
+  },
+  "archive": {
+    "raw": {
+      "steps": 37,
+      "shown_steps": 37,
+      "completed": false,
+      "termination": [
+        "root_height"
+      ],
+      "reference_sha256": "cf49e63969ef34b0ad81a12bb482927e6263b354055d61c694cae64734108f30",
+      "rollout_sha256": "ac7ca455acfe8b4978a28b2be92866f94e18ad3214bdf01de7e32f046e999d51"
+    },
+    "full": {
+      "steps": 128,
+      "shown_steps": 128,
+      "completed": true,
+      "termination": [
+        "clip_end"
+      ],
+      "reference_sha256": "e8726421fd5df4263b29bb5fdb937a6470e1f31013c3a4d45eb313da26d09462",
+      "rollout_sha256": "1e840a812536b4f3c432b750d313e849bf40dfd6d27e5157e8089eabea7f8569"
+    }
+  }
+}

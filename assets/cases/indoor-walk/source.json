@@ -1,0 +1,39 @@
+{
+  "dataset": "EMDB",
+  "id": "P4_35_indoor_walk",
+  "refinement_sha256": "be913738931be63e83cac9708f8f2252317670f52116c23b0fd072ceccd91986",
+  "seed": 42,
+  "checkpoint_step": 20340,
+  "steps": 300,
+  "fps": 50,
+  "matched_step": 180,
+  "rgb_first_frame": 35,
+  "rgb_last_frame": 214,
+  "hum_xy_mm": {
+    "raw": 975.6695628166199,
+    "full": 674.5612025260925
+  },
+  "archive": {
+    "raw": {
+      "steps": 501,
+      "shown_steps": 300,
+      "completed": true,
+      "termination": [
+        "clip_end"
+      ],
+      "reference_sha256": "5ce16b51f4c6d3f4be8a620f57b3dccf4c74b322184d5ebb586fd3d02a5169bc",
+      "rollout_sha256": "29962f2beb48b3af022ed56f7712a628565be0326b2bd8f40186855e25fe8a97"
+    },
+    "full": {
+      "steps": 501,
+      "shown_steps": 300,
+      "completed": true,
+      "termination": [
+        "clip_end"
+      ],
+      "reference_sha256": "6bc53b997e93ec9ad9b35189346921625900f666f58a459ebc567bc70aacfa59",
+      "rollout_sha256": "4f1c44b6ea07752c69f4ea192c483d8ee02bc7066a20001d331235a31c2aad0a"
+    }
+  },
+  "protocol": "independent10"
+}

@@ -1,0 +1,38 @@
+{
+  "dataset": "EMDB",
+  "id": "emdb__P0_09_outdoor_walk__001080",
+  "refinement_sha256": "be913738931be63e83cac9708f8f2252317670f52116c23b0fd072ceccd91986",
+  "seed": 42,
+  "checkpoint_step": 20340,
+  "steps": 128,
+  "fps": 50,
+  "matched_step": 80,
+  "rgb_first_frame": 1102,
+  "rgb_last_frame": 1177,
+  "hum_xy_mm": {
+    "raw": 411.4256799221039,
+    "full": 95.98231315612793
+  },
+  "archive": {
+    "raw": {
+      "steps": 128,
+      "shown_steps": 128,
+      "completed": true,
+      "termination": [
+        "clip_end"
+      ],
+      "reference_sha256": "914ea48929b004a43a684c2301461963c4e60f52c11f49adcbe84ce9b87c93b4",
+      "rollout_sha256": "6d249aec1383a7198188c430ea96536edb75d0ff85f59d7358df7b0a4595fc07"
+    },
+    "full": {
+      "steps": 128,
+      "shown_steps": 128,
+      "completed": true,
+      "termination": [
+        "clip_end"
+      ],
+      "reference_sha256": "082843f5af437a8bd5f061ac514a3753db1906ad488244169c446b87301f0304",
+      "rollout_sha256": "60c5afe146e568a20b90d359876553fafcc8cb6b7d02e6c76fa973e0006e3fe5"
+    }
+  }
+}

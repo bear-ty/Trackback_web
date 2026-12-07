@@ -1,0 +1,43 @@
+{
+  "codec": "H.264",
+  "pixel_format": "yuv420p",
+  "size": [
+    576,
+    480
+  ],
+  "fps": 50,
+  "faststart": true,
+  "crf": 21,
+  "bytes": {
+    "sitting": {
+      "input": 1660249,
+      "ref_overlay": 213211,
+      "raw_exec": 116405,
+      "trackback_exec": 189319
+    },
+    "outdoor-walk": {
+      "input": 889750,
+      "ref_overlay": 251337,
+      "raw_exec": 334174,
+      "trackback_exec": 287478
+    },
+    "indoor-walk": {
+      "input": 790239,
+      "ref_overlay": 569412,
+      "raw_exec": 626532,
+      "trackback_exec": 576246
+    },
+    "motionpro": {
+      "input": 739522,
+      "ref_overlay": 521558,
+      "raw_exec": 734089,
+      "trackback_exec": 659312
+    },
+    "rich": {
+      "input": 506806,
+      "ref_overlay": 293360,
+      "raw_exec": 489100,
+      "trackback_exec": 432205
+    }
+  }
+}

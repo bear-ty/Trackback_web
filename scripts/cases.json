@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "sitting",
+    "dataset": "EMDB",
+    "id": "emdb__P9_76_outdoor_sitting__001200",
+    "name": "Sitting without the bench",
+    "short": "Sitting recovery",
+    "description": "As the person settles onto a bench, Raw tips backward on the empty simulated floor. TrackBack holds the crouch through the full rollout.",
+    "step": 37,
+    "steps": 128,
+    "azimuth": -170,
+    "elevation": -13
+  },
+  {
+    "slug": "outdoor-walk",
+    "dataset": "EMDB",
+    "id": "emdb__P0_09_outdoor_walk__001080",
+    "name": "Recovering the outdoor walking path",
+    "short": "Outdoor walk",
+    "description": "The estimated root command lags the walker. Small changes to the stride bring the executed pelvis closer to the person in Figure 1.",
+    "step": 80,
+    "steps": 128,
+    "azimuth": -28,
+    "elevation": -20,
+    "distance": 3.2
+  },
+  {
+    "slug": "indoor-walk",
+    "dataset": "EMDB",
+    "id": "P4_35_indoor_walk",
+    "name": "Following a turn by the glass doors",
+    "short": "Indoor walk",
+    "description": "The walker turns near the glass doors. Both executions drift during the continuous replay, with a smaller separation from the walker for TrackBack.",
+    "step": 180,
+    "steps": 300,
+    "azimuth": -50,
+    "elevation": -19,
+    "archive_protocol": "independent10",
+    "camera_track": "shared",
+    "distance": 4.4
+  },
+  {
+    "slug": "motionpro",
+    "dataset": "MotionPRO",
+    "id": "reserve_0911_fjh_2024-09-11-15-11-38",
+    "name": "Containing drift on the capture mat",
+    "short": "Capture mat",
+    "description": "During the indoor weight shift, the two references nearly coincide. Watch the separation between the executed pelvis and the human skeleton.",
+    "step": 120,
+    "steps": 325,
+    "azimuth": -101,
+    "elevation": -18,
+    "camera_track": "shared"
+  },
+  {
+    "slug": "rich",
+    "dataset": "RICH",
+    "id": "Pavallion_013_sidebalancerun__cam_00__seg000",
+    "name": "From standing balance into a plank",
+    "short": "Side balance",
+    "description": "The person lowers both hands to the mat and extends their legs. Follow the purple skeleton as support shifts from the feet to the hands and feet.",
+    "step": 125,
+    "steps": 260,
+    "azimuth": 22,
+    "elevation": -14,
+    "camera_track": "shared",
+    "reference_distance": 3.02
+  }
+]

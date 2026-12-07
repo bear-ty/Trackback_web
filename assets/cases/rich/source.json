@@ -1,0 +1,39 @@
+{
+  "dataset": "RICH",
+  "id": "Pavallion_013_sidebalancerun__cam_00__seg000",
+  "refinement_sha256": "be913738931be63e83cac9708f8f2252317670f52116c23b0fd072ceccd91986",
+  "seed": 42,
+  "checkpoint_step": 20340,
+  "steps": 260,
+  "fps": 50,
+  "matched_step": 125,
+  "rgb_first_frame": 6,
+  "rgb_last_frame": 161,
+  "hum_xy_mm": {
+    "raw": 330.64278960227966,
+    "full": 200.1374512910843
+  },
+  "archive": {
+    "raw": {
+      "steps": 273,
+      "shown_steps": 260,
+      "completed": false,
+      "termination": [
+        "root_height"
+      ],
+      "reference_sha256": "eb04213bbe7a949b038a704d5bb621375a4387f518061496df5ec52b22d05ef8",
+      "rollout_sha256": "adc5355fa8be459afe4881a7a825af6c83531024340d1a2e25c5b3760254cf8c"
+    },
+    "full": {
+      "steps": 278,
+      "shown_steps": 260,
+      "completed": false,
+      "termination": [
+        "root_height"
+      ],
+      "reference_sha256": "51afb97fa2b4d500e4461b4dec905ff6d9aa242d5cf40bad7c20e55506d72022",
+      "rollout_sha256": "bbc6b1fe09a821e09decb6069d0b1922bb45305fe9662c42c22fb87c8485067e"
+    }
+  },
+  "protocol": "external paired replay"
+}
