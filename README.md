@@ -1,6 +1,6 @@
 # TrackBack project page
 
-A static project page with the arXiv manuscript, four paper figures and five synchronized, four-view replays. The paper, fonts, figures and video files are served locally. To preview with byte-range seeking:
+A static project page with the arXiv manuscript, Figures 1 and 2, website panels A (paper Fig. 5A) and B (paper Fig. 3C), and five synchronized, four-view replays. The paper, fonts, figures and video files are served locally. To preview with byte-range seeking:
 
 ```sh
 python3 serve.py --port 8765
@@ -13,7 +13,7 @@ Open <http://127.0.0.1:8765/>. The same files can be served under a GitHub Pages
 | Path | Contents |
 | --- | --- |
 | `index.html`, `styles.css`, `gallery.js` | Manuscript content, visual design and four-video player |
-| `assets/figures/`, `assets/paper/` | 2560 px PNG exports of the final Figures 1, 2, 3 and 5, and the matching manuscript PDF |
+| `assets/figures/`, `assets/paper/` | Paper figure exports, the standalone waterfall (A) and joint edits (B) panels for the results section, and the matching manuscript PDF |
 | `scripts/cases.json` | Published recordings, window lengths, camera settings and descriptions |
 | `assets/cases/<slug>/` | Four MP4s, per-tile posters, a four-view poster and the source record |
 | `scripts/render_web_cases.py` | Validated archive loading, rendering and atomic per-file export |
