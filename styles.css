@@ -69,8 +69,11 @@ nav a:hover, footer a:hover, .authors a:hover { color: var(--teal); text-decorat
 }
 .authors, .links { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 20px; }
 .authors { font-weight: 600; font-size: 1.025rem; color: var(--blue); }
+.authors sup { color: var(--teal); margin-left: 1px; font-size: .76em; }
 .compound { white-space: nowrap; }
 .affiliation { margin-top: 4px; font-size: .9375rem; color: var(--muted); }
+.author-notes { margin-top: 4px; font-size: .82rem; color: var(--muted); }
+.author-notes sup { color: var(--teal); }
 .links { gap: 8px; margin-top: 18px; }
 .btn, .controls button, .controls select {
   display: inline-flex; justify-content: center; align-items: center; gap: 7px;
@@ -178,6 +181,7 @@ footer .wordmark { font-size: 1.05rem; }
   .wide-break { display: none; }
   .authors { font-size: .95rem; gap: 3px 12px; }
   .affiliation { font-size: .85rem; }
+  .author-notes { font-size: .78rem; }
   .links { gap: 6px; }
   .links .btn { font-size: .78rem; padding: 7px 9px; gap: 5px; }
   .links svg { width: 15px; height: 15px; }
