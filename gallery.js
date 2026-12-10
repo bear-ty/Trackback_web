@@ -250,24 +250,3 @@ async function gallery() {
 }
 
 gallery().catch(() => { $('media-status').textContent = 'The gallery could not load. Reload the page to retry.'; });
-
-let copyTimer;
-$('copy').onclick = async () => {
-  const bib = $('bib').textContent;
-  const span = $('copy').querySelector('span');
-  try {
-    if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(bib);
-    span.textContent = 'Copied';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents($('bib'));
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    span.textContent = document.execCommand('copy') ? 'Copied' : 'Text selected';
-  }
-  $('copy-feedback').textContent = span.textContent;
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => { span.textContent = 'Copy'; $('copy-feedback').textContent = ''; }, 1700);
-};

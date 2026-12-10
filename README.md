@@ -20,7 +20,7 @@ Open <http://127.0.0.1:8765/>. The same files can be served under a GitHub Pages
 | `scripts/archive.py`, `rgb.py`, `studio.py` | Archive bindings, synchronized anonymized RGB and mesh renderer |
 | `review/` | Full-page browser screenshots, gallery detail and machine-readable playback/media checks |
 
-Update the authors and citation together in `index.html` when the author list is finalized. The arXiv button awaits a public identifier. The Code button awaits the public repository URL.
+The Code button links to the release repository. The arXiv and BibTeX buttons are reserved for the public identifier and citation.
 
 ## Render from the project archive
 

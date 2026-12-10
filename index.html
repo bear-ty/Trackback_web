@@ -4,17 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="TrackBack learns physics-ready humanoid motion references from monocular video through closed-loop execution feedback. Explore the paper and synchronized MuJoCo replays.">
-<title>TrackBack · Video-to-Humanoid Estimation</title>
+<title>TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B7A6E'/%3E%3Cpath d='M6 9h20M16 9v15' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css"><script src="gallery.js" type="module"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h6"/></symbol>
 <symbol id="article" viewBox="0 0 24 24"><path d="m5 4 14 16m-3-17L7 20m-3-6 6-5"/></symbol>
 <symbol id="code-icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
 <symbol id="cite-icon" viewBox="0 0 24 24"><path d="M6 5H4v14h2m12-14h2v14h-2M9 15l3-6 3 6"/></symbol>
-<symbol id="copy-icon" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM16 5V3H4v13h1"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m7 4 13 8-13 8z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
 <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5m0-11v6h6"/></symbol>
@@ -22,13 +20,23 @@
 </defs></svg>
 <a href="#main" class="skip">Skip to content</a>
 <header class="topbar"><div class="wrap topline"><a href="#main" class="wordmark" aria-label="TrackBack home"><span>Track</span>Back</a>
-<nav aria-label="Sections"><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a></nav></div></header>
+<nav aria-label="Sections"><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a></nav></div></header>
 <main id="main">
 <div class="wrap">
-<section class="hero" aria-labelledby="title"><h1 id="title"><span class="brand"><span>Track</span>Back</span><span class="subtitle">Backpropagating <span class="compound">Closed-Loop</span> Execution into<br class="wide-break"> <span class="compound">Video-to-Humanoid</span> Estimation</span></h1>
-<div class="authors"><span class="author-pair"><span>Tianyu Xiong</span><span class="placeholder">[Authors to be added]</span></span><span class="author-pair"><a href="mailto:shenqiu@nju.edu.cn" title="Corresponding author">Qiu Shen<sup>*</sup></a><span>Xun Cao</span></span></div>
-<p class="affiliation">School of Electronic Science and Engineering, Nanjing University</p>
-<div class="links"><a class="btn primary" href="assets/paper/TrackBack.pdf"><svg><use href="#file"/></svg>Paper (PDF)</a><button class="btn" disabled title="arXiv identifier pending"><svg><use href="#article"/></svg>arXiv</button><button class="btn" disabled><svg><use href="#code-icon"/></svg>Code (Coming Soon)</button><a class="btn" href="#citation"><svg><use href="#cite-icon"/></svg>BibTeX</a></div>
+<section class="hero" aria-labelledby="title"><h1 id="title"><span class="brand"><span>Track</span>Back:</span> <span class="subtitle">Improving Humanoid Motion Executability via<br class="wide-break"> <span class="compound">Closed-Loop</span> Execution Feedback</span></h1>
+<div class="authors">
+<a href="https://bear-ty.github.io/bear_ty/">Tianyu Xiong</a>
+<a href="https://yeelou.github.io/">Yi Lu</a>
+<span>Qingrui Zhao</span>
+<a href="https://shenqiu.njucite.cn/">Qiu Shen</a>
+<a href="https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html">Xun Cao</a>
+</div>
+<p class="affiliation">School of Electronic Science and Engineering, Nanjing University, Nanjing, China</p>
+<div class="links">
+<button class="btn" disabled title="arXiv identifier pending"><svg><use href="#article"/></svg>arXiv</button>
+<a class="btn primary" href="https://github.com/bear-ty/Trackback"><svg><use href="#code-icon"/></svg>Code</a>
+<button class="btn" disabled title="Citation pending"><svg><use href="#cite-icon"/></svg>BibTeX</button>
+</div>
 </section>
 <figure class="teaser"><a href="assets/figures/fig1_teaser.png" aria-label="Open full-resolution teaser"><img src="assets/figures/fig1_teaser.png" alt="Three outdoor walking snapshots compare the input, Raw and TrackBack with registered human trajectories."></a><figcaption><b>Small joint edits steer the executed path.</b> On the third snapshot of this walk, horizontal pelvis error falls from 411 to 96 mm with the same root command.</figcaption></figure>
 <section id="abstract" class="section abstract"><h2>Abstract</h2><p id="abstract-text">Recovering physically executable humanoid motions from monocular video offers a scalable path toward robot skill acquisition. However, because reference estimation is decoupled from closed-loop control and ground contact dynamics, even kinematically accurate video estimates frequently drift or lose balance during execution. We introduce <strong>TrackBack</strong>, an execution-aware framework that backpropagates closed-loop tracking dynamics through a frozen RL controller and a differentiable world model into a pretrained video-to-humanoid estimator. By locking the estimated root trajectory and refining only bounded joint commands in a single forward pass, TrackBack reveals a striking physical mechanism: subtle joint edits alone can substantially improve executed root tracking and global path accuracy. Across real-world video benchmarks, non-RGB robot motions, and zero-shot transfer to an unseen controller, TrackBack consistently outperforms geometry-only training, two-stage retargeting, and training-free test-time optimization (<strong>TTO</strong>) at minimal pose cost and millisecond refinement latency. Together, these results demonstrate a practical, portable bridge from monocular video to physics-ready humanoid execution.</p>
@@ -72,12 +80,7 @@
 </figure>
 </div>
 </section>
-<section id="citation" class="section citation"><div class="cite-head"><h2>BibTeX</h2><button id="copy" class="btn"><svg><use href="#copy-icon"/></svg><span>Copy</span></button></div>
-<pre><code id="bib">@misc{xiong2026trackback,
-  title  = {TrackBack: Backpropagating Closed-Loop Execution into Video-to-Humanoid Estimation},
-  author = {Xiong, Tianyu and Shen, Qiu and Cao, Xun},
-  year   = {2026}
-}</code></pre><span id="copy-feedback" role="status" class="sr-only"></span></section>
+
 </div></main>
 <footer><div class="wrap"><span class="wordmark"><span>Track</span>Back</span><span>Nanjing University</span><a href="#main">Back to top ↑</a></div></footer>
 </body></html>
