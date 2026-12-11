@@ -156,6 +156,7 @@ figcaption b { color: var(--ink); }
 .method-cards > div { padding-inline-start: 14px; border-inline-start: 2px solid #c9d5df; }
 .method-cards h3 { font-size: 1.04rem; color: var(--blue); line-height: 1.4; }
 .method-cards p { margin-top: 5px; color: var(--muted); font-size: .96rem; line-height: 1.6; }
+#bibtex pre { padding: 1rem; background: var(--mint); white-space: pre-wrap; overflow-wrap: anywhere; }
 #results { border-block: 1px solid var(--line); }
 .result-panels { display: grid; grid-template-columns: 1.12fr 1fr; align-items: stretch; gap: 32px; margin: 28px auto 0; }
 

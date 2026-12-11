@@ -20,7 +20,7 @@ Open <http://127.0.0.1:8765/>. The same files can be served under a GitHub Pages
 | `scripts/archive.py`, `rgb.py`, `studio.py` | Archive bindings, synchronized anonymized RGB and mesh renderer |
 | `review/` | Full-page browser screenshots, gallery detail and machine-readable playback/media checks |
 
-The Code button links to the release repository. The arXiv and BibTeX buttons are reserved for the public identifier and citation.
+Read the paper on [arXiv](https://arxiv.org/abs/2612.16392) or copy the [BibTeX citation](https://bear-ty.github.io/Trackback_web/#bibtex).
 
 ## Render from the project archive
 
